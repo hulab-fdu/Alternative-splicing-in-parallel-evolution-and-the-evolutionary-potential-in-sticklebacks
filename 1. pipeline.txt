@@ -37,7 +37,7 @@ python /data/python_scripts/dexseq_count.py -f bam -r pos -s no -p yes /data/Gen
 python /data/python_scripts/dexseq_count.py -f bam -r pos -s reverse -p yes /data/Genome/stickleback/Gasterosteus_aculeatus.BROADS1.105.gff ./sort/${samp}.sorted.bam ./DEXSEQ_count/${samp}.txt
 
 #chromosome name change: group1 change to chr1...
-for bamfile in `ls /data/luoman/Gibbon_verta/sort/*.sorted.bam`; do
+for bamfile in `ls /data/Gibbon_verta/sort/*.sorted.bam`; do
    samtools view -H $bamfile | sed -e 's/SN:groupXXI/SN:chr21/' -e 's/SN:groupXX/SN:chr20/' -e 's/SN:groupXIX/SN:chr19/' -e 's/SN:groupXVIII/SN:chr18/' -e 's/SN:groupXVII/SN:chr17/' -e 's/SN:groupXVI/SN:chr16/' -e 's/SN:groupXV/SN:chr15/' -e 's/SN:groupXIV/SN:chr14/' -e 's/SN:groupXIII/SN:chr13/' -e 's/SN:groupXII/SN:chr12/' -e 's/SN:groupXI/SN:chr11/' -e 's/SN:groupX/SN:chr10/' -e 's/SN:groupIX/SN:chr9/' -e 's/SN:groupVIII/SN:chr8/' -e 's/SN:groupVII/SN:chr7/' -e 's/SN:groupVI/SN:chr6/' -e 's/SN:groupV/SN:chr5/' -e 's/SN:groupIV/SN:chr4/' -e 's/SN:groupIII/SN:chr3/' -e 's/SN:groupII/SN:chr2/' -e 's/SN:groupI/SN:chr1/' -e 's/SN:MT/SN:MT/' | samtools reheader - $bamfile > $bamfile.chr.bam
 done
 
